@@ -18,8 +18,15 @@ function createGrid(size){
         square.style.width=`${squareSize}px`
         square.style.height=`${squareSize}px`
         square.classList.add("square");
+        square.style.backgroundColor=randomRGB();
+        square.style.opacity=0;
+
+        square.opacityLevel=0;
         square.addEventListener("mouseenter",()=>{
-            square.style.backgroundColor=randomRGB();
+            if(square.opacityLevel<1){
+                square.opacityLevel+=0.1;
+                square.style.opacity=square.opacityLevel;
+            }
         });
         
         square.textContent=" ";
