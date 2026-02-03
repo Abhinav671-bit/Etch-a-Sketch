@@ -1,7 +1,13 @@
 const container=document.querySelector("#container");
 const CONTAINER_SIZE=960;
 
+function randomRGB(){
+    const r=Math.floor(Math.random()*256);
+    const g=Math.floor(Math.random()*256);
+    const b=Math.floor(Math.random()*256);
 
+    return `rgb(${r},${g},${b})`;
+}
 
 function createGrid(size){
     container.innerHTML="";
@@ -13,10 +19,10 @@ function createGrid(size){
         square.style.height=`${squareSize}px`
         square.classList.add("square");
         square.addEventListener("mouseenter",()=>{
-            square.style.backgroundColor="#333";
+            square.style.backgroundColor=randomRGB();
         });
         
-        square.textContent="[]";
+        square.textContent=" ";
         container.appendChild(square);
     }
 }
